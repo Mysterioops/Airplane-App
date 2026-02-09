@@ -1,0 +1,33 @@
+{
+ "attach_files": "",
+ "attach_print": 0,
+ "channel": "Email",
+ "condition": "doc.status == \"Scheduled\"",
+ "condition_type": "Python",
+ "creation": "2026-02-03 16:38:05.509519",
+ "date_changed": "date_of_departure",
+ "days_in_advance": 1,
+ "docstatus": 0,
+ "doctype": "Notification",
+ "document_type": "Airplane Flight",
+ "enabled": 1,
+ "event": "Days Before",
+ "idx": 0,
+ "is_standard": 1,
+ "message": "Flight {{ doc.name }} departs on\r\n{{ frappe.utils.format_date(doc.date_of_departure, \"d MMM yyyy\") }}.\r\n\r\n[View Flight]({{ frappe.utils.get_url() }}/desk#Form/Airplane%20Flight/{{ doc.name }})\r\n",
+ "message_type": "Markdown",
+ "minutes_offset": 0,
+ "modified": "2026-02-04 09:35:02.235475",
+ "modified_by": "Administrator",
+ "module": "Airplane Mode",
+ "name": "Flight Departure Notification",
+ "owner": "Administrator",
+ "recipients": [
+  {
+   "receiver_by_role": "System Manager"
+  }
+ ],
+ "send_system_notification": 1,
+ "send_to_all_assignees": 1,
+ "subject": "Departs in 24 hours!"
+}
