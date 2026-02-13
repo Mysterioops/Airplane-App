@@ -1,0 +1,107 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "name1",
+ "creation": "2026-02-10 08:21:05.090738",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "crew_member_details_section",
+  "name1",
+  "airline",
+  "role",
+  "profile",
+  "column_break_adbz",
+  "airplane_assigned",
+  "airport_assigned",
+  "departure_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "crew_member_details_section",
+   "fieldtype": "Section Break",
+   "label": "Crew Member Details"
+  },
+  {
+   "fieldname": "name1",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "role",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Role",
+   "options": "Captain\nFirst Officer\nFlight Engineer\nPassenger Cabin Crew",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_adbz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "profile",
+   "fieldtype": "Attach Image",
+   "label": "Profile"
+  },
+  {
+   "fieldname": "airline",
+   "fieldtype": "Link",
+   "label": "Airline",
+   "options": "Airline",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "airplane_assigned.source_airport",
+   "fieldname": "airport_assigned",
+   "fieldtype": "Link",
+   "label": "Airport Assigned",
+   "options": "Airport",
+   "reqd": 1
+  },
+  {
+   "fieldname": "airplane_assigned",
+   "fieldtype": "Link",
+   "label": "Airplane Assigned",
+   "options": "Airplane Flight",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "airplane_assigned.date_of_departure",
+   "fieldname": "departure_date",
+   "fieldtype": "Date",
+   "label": "Departure date"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-02-10 14:42:28.332234",
+ "modified_by": "Administrator",
+ "module": "Airplane Mode",
+ "name": "Crew Members",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "name1"
+}

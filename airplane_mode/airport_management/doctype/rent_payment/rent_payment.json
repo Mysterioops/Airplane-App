@@ -1,0 +1,107 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "RP.MM.YYYY.### ",
+ "creation": "2026-02-11 08:27:05.518420",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "contract_no",
+  "tenant_name",
+  "shop_no",
+  "due_date",
+  "amount_to_pay",
+  "shop_name",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fetch_from": "contract_no.shop_no",
+   "fieldname": "shop_no",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Shop No",
+   "options": "Shop",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "contract_no.tenant_name",
+   "fieldname": "tenant_name",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Tenant Name",
+   "options": "Tenant Details",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "contract_no.end_date",
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Due Date",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "shop_no.rent_amount",
+   "fieldname": "amount_to_pay",
+   "fieldtype": "Currency",
+   "label": "Amount To Pay",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "tenant_name.shop_name",
+   "fieldname": "shop_name",
+   "fieldtype": "Data",
+   "label": "Shop Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "contract_no",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Contract No",
+   "options": "Contract details",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Rent Payment",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-02-13 10:02:30.811970",
+ "modified_by": "Administrator",
+ "module": "Airport Management",
+ "name": "Rent Payment",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

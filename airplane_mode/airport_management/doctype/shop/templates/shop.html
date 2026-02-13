@@ -1,0 +1,112 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+
+<style>
+body {
+    background-color: #d6e6ff;
+}
+.shop-container {
+    max-width: 850px;
+    margin: 50px auto;
+}
+
+.shop-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 35px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: 0.3s ease;
+}
+
+.shop-card:hover {
+    transform: translateY(-4px);
+}
+
+.shop-title {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.shop-info p {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.rent-box {
+    background: #f8f9fa;
+    padding: 18px;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+.status-badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.available {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.occupied {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.action-btn {
+    margin-top: 25px;
+    padding: 10px 22px;
+    font-size: 15px;
+    border-radius: 8px;
+}
+</style>
+
+<div class="shop-container">
+
+    <div class="shop-card">
+
+        <div class="shop-title">
+            {{ doc.shop_name }}
+        </div>
+
+        <div class="shop-info">
+            <p><strong>Airport:</strong> {{ doc.airport_name }}</p>
+            <p><strong>Shop No:</strong> {{ doc.shop_no }}</p>
+            <p><strong>Location:</strong> {{ doc.shop_location }}</p>
+            <p>
+                <strong>Status:</strong>
+                {% if doc.status == "Available" %}
+                    <span class="status-badge available">Available</span>
+                {% else %}
+                    <span class="status-badge occupied">Occupied</span>
+                {% endif %}
+            </p>
+        </div>
+
+        <div class="rent-box">
+            Monthly Rent: ₹ {{ doc.rent_amount }}
+        </div>
+
+        {% if doc.status == "Available" %}
+            <a href="/shop-lead?shop={{ doc.name }}" 
+               class="btn btn-success action-btn">
+               I'm Interested
+            </a>
+        {% else %}
+            <button class="btn btn-secondary action-btn" disabled>
+                Currently Occupied
+            </button>
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

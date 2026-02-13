@@ -11,6 +11,8 @@ from frappe import _
 class AirplaneTicket(Document):
 
     def validate(self):
+        if frappe.flags.in_background_job:
+            return
         self.remove_duplicate_add_ons()
         self.calculate_total_amount()
         airline = frappe.db.get_value('Airplane Flight', {'name': self.flight}, 'airplane')
@@ -18,6 +20,13 @@ class AirplaneTicket(Document):
         booked_seats = frappe.db.count('Airplane Ticket', {'flight': self.flight})
         if booked_seats >= capacity:
            frappe.throw(_("Capacity is full"))
+        
+    def on_update(self):
+        if self.has_value_changed("gate"):
+            frappe.enqueue_doc(
+                "Airplane Ticket", self.name, "update_tickets_gate",
+                queue="long", timeout=300
+            )
         
     def calculate_total_amount(self):#total amount
         total = self.flight_price or 0
@@ -45,4 +54,4 @@ class AirplaneTicket(Document):
     def before_submit(self):
         if self.status != "Boarded":
             frappe.throw("You cannot submit this document until you are 'Boarded'.")
-
+    

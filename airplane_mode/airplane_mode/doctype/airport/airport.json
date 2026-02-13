@@ -8,7 +8,8 @@
  "field_order": [
   "code",
   "city",
-  "country"
+  "country",
+  "total_gates"
  ],
  "fields": [
   {
@@ -31,12 +32,17 @@
    "in_list_view": 1,
    "label": "Country",
    "reqd": 1
+  },
+  {
+   "fieldname": "total_gates",
+   "fieldtype": "Data",
+   "label": "Total Gates"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-02-06 11:09:14.543864",
+ "modified": "2026-02-10 10:30:55.450730",
  "modified_by": "Administrator",
  "module": "Airplane Mode",
  "name": "Airport",

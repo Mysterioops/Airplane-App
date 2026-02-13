@@ -6,7 +6,8 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
-  "descriprion"
+  "descriprion",
+  "price"
  ],
  "fields": [
   {
@@ -14,12 +15,17 @@
    "fieldname": "descriprion",
    "fieldtype": "Data",
    "label": "Descriprion"
+  },
+  {
+   "fieldname": "price",
+   "fieldtype": "Currency",
+   "label": "Price"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-02-06 11:14:49.697660",
+ "modified": "2026-02-10 11:26:37.979819",
  "modified_by": "Administrator",
  "module": "Airplane Mode",
  "name": "Airplane Ticket Add-on Type",

@@ -9,12 +9,12 @@
  "field_order": [
   "section_break_e39g",
   "airplane",
-  "amended_from",
   "column_break_vzop",
   "status",
   "section_break_ryxh",
   "source_airport",
   "source_airport_code",
+  "gate_no",
   "column_break_xfer",
   "destinarion_airport",
   "destination_airport_code",
@@ -24,6 +24,9 @@
   "duration",
   "column_break_yuko",
   "flight_price",
+  "crew_html",
+  "amended_from",
+  "section_break_uewz",
   "route",
   "is_published"
  ],
@@ -124,8 +127,7 @@
   {
    "fieldname": "route",
    "fieldtype": "Data",
-   "label": "Route",
-   "read_only": 1
+   "label": "Route"
   },
   {
    "default": "0",
@@ -141,6 +143,22 @@
    "fieldname": "flight_price",
    "fieldtype": "Currency",
    "label": "Flight Price"
+  },
+  {
+   "allow_on_submit": 1,
+   "description": "Select from available gates at source airport",
+   "fieldname": "gate_no",
+   "fieldtype": "Select",
+   "label": "Gate No"
+  },
+  {
+   "fieldname": "section_break_uewz",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "crew_html",
+   "fieldtype": "HTML",
+   "label": "Crew Members"
   }
  ],
  "grid_page_length": 50,
@@ -154,7 +172,7 @@
    "link_fieldname": "flight"
   }
  ],
- "modified": "2026-02-09 11:32:06.481379",
+ "modified": "2026-02-13 10:14:29.557996",
  "modified_by": "Administrator",
  "module": "Airplane Mode",
  "name": "Airplane Flight",

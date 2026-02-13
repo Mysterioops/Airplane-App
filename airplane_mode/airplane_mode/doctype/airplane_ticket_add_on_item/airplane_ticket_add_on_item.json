@@ -20,6 +20,7 @@
   },
   {
    "default": "0",
+   "fetch_from": "item.price",
    "fieldname": "amount",
    "fieldtype": "Currency",
    "label": "Amount"
@@ -29,7 +30,7 @@
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2026-02-03 12:02:04.602819",
+ "modified": "2026-02-10 11:27:11.202447",
  "modified_by": "Administrator",
  "module": "Airplane Mode",
  "name": "Airplane Ticket Add-on Item",

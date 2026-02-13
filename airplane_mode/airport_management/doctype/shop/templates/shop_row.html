@@ -1,0 +1,92 @@
+<style>
+body {
+    background-color: #d6e6ff;
+}
+
+.shop-card-link {
+    text-decoration: none;
+    display: block;
+    color: inherit;
+}
+
+.shop-card {
+    background: #ffffea;
+    padding: 22px 28px;
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.shop-card-link:hover .shop-card {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.15);
+    cursor: pointer;
+}
+
+.shop-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1d3557;
+}
+
+.shop-sub {
+    font-size: 14px;
+    color: #6c757d;
+}
+
+.rent-text {
+    font-weight: bold;
+    font-size: 17px;
+    color: #0d3b66;
+}
+
+.status {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.available {
+    color: #2a9d8f;
+}
+
+.occupied {
+    color: #e76f51;
+}
+</style>
+
+<a href="/{{ doc.route or doc.name }}" class="shop-card-link">
+    <div class="shop-card">
+
+        <!-- Top Row -->
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            
+            <div class="shop-title">
+                {{ doc.shop_name }}
+            </div>
+
+            <div class="rent-text">
+                ₹ {{ "{:,.0f}".format(doc.rent_amount or 0) }}
+            </div>
+
+        </div>
+
+        <!-- Shop Details -->
+        <div class="shop-sub" style="margin: 6px 0;">
+            Shop No: {{ doc.shop_no }} | {{ doc.shop_location }}
+        </div>
+
+        <!-- ✅ Airport Name Added Here -->
+        <div class="shop-sub" style="margin: 4px 0;">
+            Airport: {{ doc.airport_name }}
+        </div>
+
+        <!-- Status -->
+        <div style="margin-top: 10px;">
+            <div class="status {% if doc.status == 'Available' %}available{% else %}occupied{% endif %}">
+                {{ doc.status }}
+            </div>
+        </div>
+
+    </div>
+</a>
