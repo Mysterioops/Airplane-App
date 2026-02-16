@@ -145,12 +145,12 @@ app_license = "mit"
 
 scheduler_events = {
 
-
-    "monthly":
-        [
-			"airplane_mode.airport_management.api.send_rent_reminders"
-		]
-	
+    "cron": {
+        "0 8 1 1-12 *":
+            [
+			    "airplane_mode.airport_management.api.send_rent_reminders"
+		    ]
+    }
 }
 
 # Testing
