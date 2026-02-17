@@ -2,11 +2,10 @@
 // For license information, please see license.txt
 frappe.ui.form.on('Airplane Flight', {
     refresh(frm) {
-        if (frm.doc.name) {
+
             frm.add_custom_button(__('👥 Show Crew'), function() {
                 load_crew_table(frm);
             });
-        }
         // Update gates on refresh too
         frm.trigger("update_gate_options")
         

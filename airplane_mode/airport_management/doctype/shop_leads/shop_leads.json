@@ -1,0 +1,71 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-02-16 13:15:33.360754",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tenant_nam",
+  "shop_no",
+  "contact_number",
+  "emails"
+ ],
+ "fields": [
+  {
+   "fieldname": "shop_no",
+   "fieldtype": "Data",
+   "label": "Shop No"
+  },
+  {
+   "fetch_from": "tenant_name.contact_no",
+   "fieldname": "contact_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Contact Number",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "tenant_name.email",
+   "fieldname": "emails",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Emails",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tenant_nam",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Tenant Name",
+   "options": "Tenant Details",
+   "reqd": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-02-16 14:50:38.381312",
+ "modified_by": "Administrator",
+ "module": "Airport Management",
+ "name": "Shop Leads",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,92 +1,149 @@
-<style>
-body {
-    background-color: #d6e6ff;
-}
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/picnic">
+    <style>
+        body {
+            background: #f4f6f9;
+            padding: 60px;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
 
-.shop-card-link {
-    text-decoration: none;
-    display: block;
-    color: inherit;
-}
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
 
-.shop-card {
-    background: #ffffea;
-    padding: 22px 28px;
-    border-radius: 18px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-    transition: 0.3s ease;
-    margin-bottom: 20px;
-}
+        .card {
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            background: #ffffff;
+        }
 
-.shop-card-link:hover .shop-card {
-    transform: translateY(-5px);
-    box-shadow: 0 14px 30px rgba(0,0,0,0.15);
-    cursor: pointer;
-}
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
 
-.shop-title {
-    font-size: 18px;
-    font-weight: 600;
-    color: #1d3557;
-}
+        .header h2 {
+            margin: 0;
+            font-weight: 600;
+        }
 
-.shop-sub {
-    font-size: 14px;
-    color: #6c757d;
-}
+        .sub-info {
+            color: #666;
+            font-size: 14px;
+            margin-top: 4px;
+        }
 
-.rent-text {
-    font-weight: bold;
-    font-size: 17px;
-    color: #0d3b66;
-}
+        .airport-box {
+            margin-top: 20px;
+            font-size: 16px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
 
-.status {
-    font-weight: 600;
-    font-size: 14px;
-}
+        .rent-box {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 25px;
+        }
 
-.available {
-    color: #2a9d8f;
-}
+        .rent-box span {
+            font-size: 28px;
+            font-weight: bold;
+            color: #222;
+        }
 
-.occupied {
-    color: #e76f51;
-}
-</style>
+        .status {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+        }
 
-<a href="/{{ doc.route or doc.name }}" class="shop-card-link">
-    <div class="shop-card">
+        .available {
+            background: #e6f9ed;
+            color: #1e8e3e;
+        }
 
-        <!-- Top Row -->
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-            
-            <div class="shop-title">
-                {{ doc.shop_name }}
+        .occupied {
+            background: #ffeaea;
+            color: #d93025;
+        }
+
+        .action {
+            margin-top: 40px;
+            text-align: right;
+        }
+
+        .button {
+            min-width: 220px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <article class="card">
+
+        <div class="header">
+            <div>
+                <h2>{{ doc.shop_name }}</h2>
+                <div class="sub-info">
+                    Shop No: {{ doc.shop_no }}
+                </div>
             </div>
 
-            <div class="rent-text">
-                ₹ {{ "{:,.0f}".format(doc.rent_amount or 0) }}
-            </div>
-
-        </div>
-
-        <!-- Shop Details -->
-        <div class="shop-sub" style="margin: 6px 0;">
-            Shop No: {{ doc.shop_no }} | {{ doc.shop_location }}
-        </div>
-
-        <!-- ✅ Airport Name Added Here -->
-        <div class="shop-sub" style="margin: 4px 0;">
-            Airport: {{ doc.airport_name }}
-        </div>
-
-        <!-- Status -->
-        <div style="margin-top: 10px;">
-            <div class="status {% if doc.status == 'Available' %}available{% else %}occupied{% endif %}">
-                {{ doc.status }}
+            <div>
+                <span class="status 
+                    {% if doc.status == 'Available' %}
+                        available
+                    {% else %}
+                        occupied
+                    {% endif %}
+                ">
+                    {{ doc.status }}
+                </span>
             </div>
         </div>
 
-    </div>
-</a>
+        <!-- Airport Section -->
+        <div class="airport-box">
+            <strong>Airport:</strong> {{ doc.airport_name }}
+        </div>
+
+        <!-- Rent Section -->
+        <div class="rent-box">
+            Monthly Rent<br>
+            <span>₹ {{ "{:,.0f}".format(doc.rent_amount or 0) }}</span>
+        </div>
+
+        <div class="action">
+            {% if doc.status == "Available" %}
+                <a href="/{{ doc.route or doc.name }}" class="button success">
+                    Interested to Rent
+                </a>
+            {% else %}
+                <button class="button error" disabled>
+                    Currently Occupied
+                </button>
+            {% endif %}
+        </div>
+
+    </article>
+
+</div>
+
+</body>
+</html>

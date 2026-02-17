@@ -8,11 +8,7 @@ def send_rent_reminders():
     if not settings.enable:
         return
 
-    tenants = frappe.get_all(
-        "Tenant Details",
-        filters={"email": ["!=", ""]},
-        fields=["email"]
-    )
+    tenants = frappe.get_all("Tenant Details","email")
 
     # Extract only email values into a list
     email_list = [tenant.email for tenant in tenants]

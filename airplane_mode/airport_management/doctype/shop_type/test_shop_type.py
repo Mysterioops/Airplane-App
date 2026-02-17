@@ -13,9 +13,9 @@ IGNORE_TEST_RECORD_DEPENDENCIES = []  # eg. ["User"]
 
 
 
-class IntegrationTestShopDetails(IntegrationTestCase):
+class IntegrationTestShopType(IntegrationTestCase):
 	"""
-	Integration tests for ShopDetails.
+	Integration tests for ShopType.
 	Use this class for testing interactions between multiple components.
 	"""
 

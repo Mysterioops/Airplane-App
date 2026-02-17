@@ -40,7 +40,6 @@ class AirplaneFlight(WebsiteGenerator):
             )
 
 
-# ✅ MUST BE OUTSIDE THE CLASS (NO INDENTATION)
 def update_ticket_gate_numbers(flight, new_gate):
 
     # Get all tickets linked to this flight

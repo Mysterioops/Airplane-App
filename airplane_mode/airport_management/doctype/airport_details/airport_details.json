@@ -9,9 +9,7 @@
   "airport_name",
   "city",
   "code",
-  "total_shops",
-  "section_break_hrwp",
-  "shop_details"
+  "total_shops"
  ],
  "fields": [
   {
@@ -42,29 +40,17 @@
    "fieldname": "total_shops",
    "fieldtype": "Int",
    "label": "Total Shops",
-   "options": "{{ len(doc.shop_details) }}",
    "read_only": 1
-  },
-  {
-   "fieldname": "section_break_hrwp",
-   "fieldtype": "Section Break"
-  },
-  {
-   "fieldname": "shop_details",
-   "fieldtype": "Table",
-   "label": "Shop Details",
-   "options": "Shop Details",
-   "reqd": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-02-12 12:06:11.398606",
+ "modified": "2026-02-16 15:55:47.425316",
  "modified_by": "Administrator",
  "module": "Airport Management",
  "name": "Airport Details",
- "naming_rule": "By fieldname",
+ "naming_rule": "Expression",
  "owner": "Administrator",
  "permissions": [
   {

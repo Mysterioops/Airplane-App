@@ -9,4 +9,4 @@ class Shop(WebsiteGenerator):
 	def before_insert(self):
 		if not self.rent_amount:
 			settings = frappe.get_single("Rent Settings")
-			self.rent_amount = settings.rent_amount
+			self.rent_amount = settings.rent_amount * self.area

@@ -5,5 +5,5 @@
 from frappe.model.document import Document
 
 
-class ShopDetails(Document):
+class ShopType(Document):
 	pass

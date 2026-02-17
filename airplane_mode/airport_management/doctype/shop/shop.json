@@ -2,19 +2,20 @@
  "actions": [],
  "allow_guest_to_view": 1,
  "allow_rename": 1,
- "autoname": "shop_no",
+ "autoname": "SH-.shop_no.",
  "creation": "2026-02-12 10:01:49.176878",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
   "shop_no",
-  "shop_name",
   "shop_location",
+  "area",
   "rent_amount",
   "airport_name",
   "status",
   "route",
-  "is_published"
+  "is_published",
+  "shop_type"
  ],
  "fields": [
   {
@@ -22,14 +23,8 @@
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Shop No",
-   "reqd": 1
-  },
-  {
-   "fieldname": "shop_name",
-   "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "Shop Name",
-   "reqd": 1
+   "reqd": 1,
+   "unique": 1
   },
   {
    "fieldname": "shop_location",
@@ -68,7 +63,20 @@
    "fieldname": "airport_name",
    "fieldtype": "Link",
    "label": "Airport Name",
-   "options": "Airport"
+   "options": "Airport",
+   "reqd": 1
+  },
+  {
+   "fieldname": "area",
+   "fieldtype": "Float",
+   "label": "Area",
+   "reqd": 1
+  },
+  {
+   "fieldname": "shop_type",
+   "fieldtype": "Link",
+   "label": "Shop Type",
+   "options": "Shop Type"
   }
  ],
  "grid_page_length": 50,
@@ -76,11 +84,11 @@
  "index_web_pages_for_search": 1,
  "is_published_field": "is_published",
  "links": [],
- "modified": "2026-02-13 14:49:48.603631",
+ "modified": "2026-02-16 16:16:37.465490",
  "modified_by": "Administrator",
  "module": "Airport Management",
  "name": "Shop",
- "naming_rule": "By fieldname",
+ "naming_rule": "Expression",
  "owner": "Administrator",
  "permissions": [
   {
