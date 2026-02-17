@@ -49,7 +49,7 @@
    "reqd": 1
   },
   {
-   "fetch_from": "tenant_name.shop_name",
+   "fetch_from": "contract_no.shop_name",
    "fieldname": "shop_name",
    "fieldtype": "Data",
    "label": "Shop Name",
@@ -78,7 +78,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-02-13 10:02:30.811970",
+ "modified": "2026-02-17 15:31:56.098785",
  "modified_by": "Administrator",
  "module": "Airport Management",
  "name": "Rent Payment",

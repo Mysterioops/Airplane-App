@@ -8,9 +8,7 @@
  "field_order": [
   "name1",
   "contact_no",
-  "email",
-  "shop_no",
-  "shop_name"
+  "email"
  ],
  "fields": [
   {
@@ -36,26 +34,12 @@
    "label": "Email",
    "options": "Email",
    "reqd": 1
-  },
-  {
-   "fieldname": "shop_no",
-   "fieldtype": "Link",
-   "in_list_view": 1,
-   "label": "Shop No",
-   "options": "Shop",
-   "reqd": 1
-  },
-  {
-   "fieldname": "shop_name",
-   "fieldtype": "Data",
-   "label": "Shop Name",
-   "reqd": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-02-17 08:38:18.269601",
+ "modified": "2026-02-17 15:29:54.404256",
  "modified_by": "Administrator",
  "module": "Airport Management",
  "name": "Tenant Details",

@@ -11,6 +11,7 @@
   "contract_period",
   "status",
   "amended_from",
+  "shop_name",
   "column_break_nnvz",
   "shop_no",
   "start_date",
@@ -77,13 +78,18 @@
   {
    "fieldname": "column_break_nnvz",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "shop_name",
+   "fieldtype": "Data",
+   "label": "Shop Name"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-02-13 08:39:33.124985",
+ "modified": "2026-02-17 15:29:26.546134",
  "modified_by": "Administrator",
  "module": "Airport Management",
  "name": "Contract details",
